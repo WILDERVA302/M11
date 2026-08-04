@@ -1,0 +1,178 @@
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#0f172a;background:#eef2f7;--navy:#0f172a;--blue:#2563eb;--green:#16a34a;--orange:#f97316;--yellow:#facc15;--red:#dc2626;--card:#fff;--muted:#64748b;--header-height:66px;--bottom-nav-height:72px;--safe-gap:14px}*{box-sizing:border-box}body{margin:0;min-height:100vh}.hidden{display:none!important}.screen{min-height:100vh}.auth-screen{display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#0f172a,#1e3a8a)}.auth-card{width:min(100%,430px);background:#fff;border-radius:24px;padding:30px;box-shadow:0 24px 70px #0005}.brand-mark{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;margin:auto;background:#facc15;font-weight:900;font-size:26px}.auth-card h1{text-align:center;margin-bottom:4px}.muted,.helper,.legal-note{color:var(--muted)}.auth-card .muted{text-align:center}.demo-banner{background:#fff7cc;border:1px solid #facc15;padding:10px 12px;border-radius:12px;font-size:12px;font-weight:800;margin:18px 0}label{display:grid;gap:7px;margin:14px 0;font-weight:700}input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:12px;font:inherit}.inline{display:flex;align-items:center;font-weight:500}.inline input{width:auto}.primary,.cta,.choice,.ghost,.danger{border:0;border-radius:13px;padding:13px 16px;font-weight:900;cursor:pointer}.primary{background:var(--navy);color:#fff}.full{width:100%}.app-shell{padding-bottom:82px}.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--navy);color:#fff}.logo-small{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--yellow);color:#111827}.ghost{background:#ffffff18;color:#fff}.content{width:min(100%,760px);margin:auto;padding:18px}.view{display:none}.view.active{display:block}.card,.status-card,.strategy-card{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 8px 28px #0f172a12;margin-bottom:16px}.status-card{display:flex;gap:12px;align-items:center;border-left:6px solid transparent}.status-card p{margin:4px 0 0;color:var(--muted)}.status-dot{width:14px;height:14px;border-radius:50%}.status-card.ok{border-left-color:var(--green)}.status-card.ok .status-dot{background:var(--green);box-shadow:0 0 0 6px #16a34a20}.status-card.info{border-left-color:var(--blue)}.status-card.info .status-dot{background:var(--blue);box-shadow:0 0 0 6px #2563eb20}.status-card.attention{border-left-color:var(--orange)}.status-card.attention .status-dot{background:var(--orange);box-shadow:0 0 0 6px #f9731620}.eyebrow{font-size:12px;font-weight:900;letter-spacing:.09em;color:var(--muted)}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;text-align:center;font-size:21px;font-weight:900;margin:18px 0}.match-meta,.strategy-head,.capital-grid{display:flex;justify-content:space-between;gap:12px}.match-meta{color:var(--muted);font-size:14px}.countdown{margin-top:16px;background:#eff6ff;padding:12px;border-radius:12px;text-align:center}.decision-card{text-align:center;border:2px solid #facc15}.decision-card h2{font-size:28px;margin:12px 0}.market{font-size:22px;font-weight:900}.amount{font-size:46px;font-weight:1000;letter-spacing:-.04em;margin:8px 0 16px}.strategy-tags{display:flex;justify-content:center;gap:8px;margin-bottom:16px}.tag,.pill{padding:7px 10px;border-radius:999px;font-size:12px;font-weight:900}.tag.general{background:#dbeafe;color:#1d4ed8}.tag.pares{background:#dcfce7;color:#15803d}.tag.impares{background:#ffedd5;color:#c2410c}.dist-row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #e2e8f0;font-weight:700}.dist-row:first-child{border-top:0}.bet-strategy-row{border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px 2px;margin:12px 0}.bet-strategy-row legend{font-weight:900;padding:0 6px}.choice-row-4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.resultado-fila{display:flex;flex-wrap:wrap;gap:6px 14px;border-top:1px solid #e2e8f0;padding:12px 0;font-size:14px}.resultado-fila strong{width:100%;font-size:15px}.warning-max{border-left:6px solid var(--red)!important;background:#fef2f2}.dc-panel h2{margin-top:4px}.cta{width:100%;font-size:17px;background:var(--yellow);color:#111827}.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{background:var(--green);color:#fff}.choice.secondary{background:#e2e8f0;color:#0f172a}.bet-form{margin-top:16px;text-align:left}.message{margin-top:15px;background:#dcfce7;color:#166534;padding:12px;border-radius:12px;font-weight:800}.section-title{margin:26px 4px 10px}.strategies-grid{display:grid;gap:12px}.strategy-card{margin:0}.general-card{border-left:6px solid var(--blue)}.pares-card{border-left:6px solid var(--green)}.impares-card{border-left:6px solid var(--orange)}.progress{height:11px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:14px 0}.progress i{display:block;height:100%;background:currentColor}.general-card .progress{color:var(--blue)}.pares-card .progress{color:var(--green)}.impares-card .progress{color:var(--orange)}.strategy-card p{margin:0;color:var(--muted)}.capital-grid>div{flex:1;text-align:center;padding:12px 4px}.capital-grid span{display:block;color:var(--muted);font-size:12px}.capital-grid strong{display:block;margin-top:5px}.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:72px;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 -5px 25px #0f172a18;padding-bottom:env(safe-area-inset-bottom)}.nav-btn{border:0;background:transparent;display:grid;place-items:center;align-content:center;gap:3px;color:#64748b;font-size:20px}.nav-btn span{font-size:11px}.nav-btn.active{color:#1d4ed8;font-weight:900}.list-item{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e2e8f0;padding:14px 0}.list-item small{display:block;color:var(--muted);margin-top:4px}.pill{background:#dcfce7;color:#15803d}.pill.neutral{background:#e2e8f0;color:#475569}.danger{background:#fee2e2;color:#991b1b;margin-top:20px}.empty{padding:24px;text-align:center;color:var(--muted)}@media(min-width:700px){.strategies-grid{grid-template-columns:repeat(3,1fr)}.content{padding:28px}.bottom-nav{left:50%;transform:translateX(-50%);width:760px;border-radius:20px 20px 0 0}.amount{font-size:58px}}
+.blocked-card{background:#fef2f2}
+.centro-pruebas{position:fixed;top:90px;left:14px;z-index:30;width:270px;max-width:calc(100vw - 28px);background:#0f172a;color:#fff;border-radius:16px;padding:0 14px 14px;box-shadow:0 12px 40px #0006}
+.cp-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -14px 10px;padding:10px 14px;cursor:grab;user-select:none;border-bottom:1px solid #ffffff22}
+.cp-header:active{cursor:grabbing}
+.cp-titulo{font-weight:900;letter-spacing:.03em;font-size:12px;color:var(--yellow)}
+.cp-header-btns{display:flex;gap:6px}
+.cp-header-btns button{border:0;background:#ffffff22;color:#fff;width:26px;height:26px;border-radius:8px;font-weight:900;cursor:pointer;line-height:1;padding:0}
+.cp-header-btns button:hover{background:#ffffff3a}
+.cp-info{display:grid;gap:4px;font-size:12px;margin-bottom:12px}
+.cp-info div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #ffffff1a;padding:4px 0}
+.cp-info span{color:#94a3b8}
+.cp-info strong{text-align:right}
+.cp-botones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cp-botones button{border:0;border-radius:10px;padding:11px 6px;font-weight:800;font-size:12px;background:#1e293b;color:#fff;cursor:pointer}
+.cp-botones button:disabled{opacity:.35;cursor:not-allowed}
+.cp-botones button.danger{grid-column:1/-1;background:#7f1d1d;color:#fff}
+.cp-minimizado{position:fixed;top:90px;left:14px;z-index:30;border:0;border-radius:999px;background:#0f172a;color:#fff;font-weight:800;font-size:13px;padding:10px 16px;box-shadow:0 8px 24px #0006;cursor:pointer}
+.cp-reabrir{position:fixed;bottom:96px;right:16px;z-index:30;border:0;width:50px;height:50px;border-radius:50%;background:#0f172a;color:#fff;font-size:22px;box-shadow:0 8px 24px #0006;cursor:pointer}
+.modal-overlay{position:fixed;inset:0;background:#0f172acc;display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal-box{background:#fff;border-radius:20px;padding:26px;max-width:360px;width:100%;text-align:center}
+.modal-box h2{margin-top:0}
+.modal-box button{margin-top:12px}
+.modal-box button small{font-weight:500;opacity:.85}
+.frase-operativa{display:block;width:100%;font-weight:700;color:var(--navy);background:#eff6ff;border-radius:10px;padding:8px 10px;margin-top:4px}
+.libro-header{text-align:center}.libro-subtitulo{color:var(--muted);margin:4px 0 0;font-weight:600}
+.libro-resumen-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:13px;margin-top:10px}
+.libro-resumen-grid div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e2e8f0;padding:6px 0}
+.libro-resumen-grid span{color:var(--muted)}
+.libro-controles{display:flex;flex-direction:column;gap:10px}
+.libro-vista-toggle{display:flex;gap:8px}
+.libro-vista-toggle button{flex:1;border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:10px;font-weight:800;cursor:pointer;color:var(--muted)}
+.libro-vista-toggle button.activo{background:var(--navy);color:#fff;border-color:var(--navy)}
+.libro-filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.libro-filtros input,.libro-filtros select{padding:10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:13px}
+.libro-filtros .libro-check{grid-column:1/-1;font-size:13px}
+.ghost-small{grid-column:1/-1;background:#f1f5f9;color:#0f172a;border:0;border-radius:10px;padding:9px;font-weight:800;cursor:pointer;font-size:13px}
+.libro-tabla-scroll{overflow-x:auto;background:#fff;border-radius:16px;box-shadow:0 8px 28px #0f172a12}
+.libro-tabla-cabecera{display:grid;grid-template-columns:repeat(10,minmax(90px,1fr));gap:0;font-size:11px;font-weight:900;color:var(--muted);padding:10px 12px;border-bottom:2px solid #e2e8f0;min-width:900px}
+.libro-fila-wrap{min-width:900px}
+.libro-fila{display:grid;grid-template-columns:repeat(10,minmax(90px,1fr));width:100%;gap:0;border:0;border-bottom:1px solid #e2e8f0;background:#fff;padding:12px;font-size:12px;text-align:left;cursor:pointer;font:inherit}
+.libro-fila:hover{background:#f8fafc}
+.libro-fila-detalle{padding:12px;background:#f8fafc}
+.libro-fichas{display:grid;gap:14px}
+.libro-ficha{background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 28px #0f172a12}
+.libro-ficha.con-revision{border:2px solid var(--orange)}
+.libro-ficha-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.libro-ficha-header strong{font-size:18px}
+.libro-ficha-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.libro-revision{background:#fff7ed;color:#9a3412;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;margin-bottom:10px}
+.libro-ficha-financiero{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#f8fafc;border-radius:12px;padding:10px;margin-bottom:12px;font-size:12px}
+.libro-ficha-financiero div{text-align:center}
+.libro-ficha-financiero span{display:block;color:var(--muted);font-size:10px}
+.libro-estrategia{border-left:5px solid #cbd5e1;border-radius:10px;background:#fafafa;padding:10px 12px;margin-bottom:8px}
+.libro-estrategia.verde{border-color:var(--green);background:#f0fdf4}
+.libro-estrategia.rojo{border-color:var(--red);background:#fef2f2}
+.libro-estrategia.naranja{border-color:var(--orange);background:#fff7ed}
+.libro-estrategia.gris{border-color:#94a3b8;background:#f8fafc}
+.libro-estrategia-head{display:flex;justify-content:space-between;align-items:center}
+.libro-estrategia-datos{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:12px;margin:8px 0;color:#334155}
+.libro-explicacion{margin:6px 0 0;font-weight:700;font-size:13px}
+.pill.verde{background:#dcfce7;color:#15803d}.pill.rojo{background:#fee2e2;color:#991b1b}.pill.rojo-pill{background:#fee2e2;color:#991b1b}.pill.gris{background:#e2e8f0;color:#475569}
+@media print{
+  .bottom-nav,.centro-pruebas,.cp-minimizado,.cp-reabrir,.topbar,.libro-controles,.modal-overlay{display:none!important}
+  .view{display:none!important}
+  #libroView{display:block!important}
+  .content{width:100%;padding:0}
+  /* La vista resumida (tabla) SÍ debe imprimirse cuando es la vista
+     activa: se adapta al ancho de la hoja en vez del min-width fijo
+     que en pantalla fuerza el scroll horizontal. */
+  .libro-tabla-scroll{overflow-x:visible;box-shadow:none;border-radius:0}
+  .libro-tabla-cabecera,.libro-fila{min-width:0;grid-template-columns:repeat(10,1fr);font-size:9px;padding:6px 4px;word-break:break-word}
+  .libro-fila-wrap{min-width:0}
+  .libro-fila-detalle{display:block!important}
+  .libro-ficha{box-shadow:none;border:1px solid #cbd5e1;break-inside:avoid;page-break-inside:avoid;margin-bottom:10px}
+  #libroRentabilidadCard{break-inside:avoid;page-break-inside:avoid}
+  #libroObjetivosCard{break-inside:avoid;page-break-inside:avoid}
+  .rent-pct-item{break-inside:avoid;page-break-inside:avoid}
+  .objetivo-alcanzado{break-inside:avoid;page-break-inside:avoid}
+  body{background:#fff}
+}
+.rentabilidad-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:13px;margin-top:8px}
+.rentabilidad-grid div{display:flex;flex-direction:column;gap:2px;border-top:1px solid #e2e8f0;padding:8px 0}
+.rentabilidad-grid span{color:var(--muted);font-size:11px}
+.rentabilidad-grid strong{font-size:15px}
+.rentabilidad-porcentajes{display:grid;gap:10px;margin-top:16px}
+.rent-pct-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px}
+.rent-pct-item span{display:block;color:var(--muted);font-size:11px;font-weight:700}
+.rent-pct-item strong{display:block;font-size:22px;margin-top:2px}
+.rent-pct-item small{display:block;color:var(--muted);font-size:11.5px;margin-top:4px;line-height:1.4}
+.objetivo-actual{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
+.objetivo-actual span{color:var(--muted);font-size:12px;font-weight:700}
+.objetivo-actual strong{font-size:26px}
+.objetivo-barra{font-family:monospace;font-size:20px;letter-spacing:1px;color:var(--blue);margin:8px 0;line-height:1}
+.objetivo-meta-fila{display:flex;gap:14px;margin-top:6px}
+.objetivo-meta-fila>div{flex:1;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;text-align:center}
+.objetivo-meta-fila span{display:block;color:var(--muted);font-size:11px;font-weight:700}
+.objetivo-meta-fila strong{display:block;font-size:20px;margin-top:2px}
+.objetivo-alcanzado{background:#fffbeb;border:1px solid var(--yellow);border-radius:14px;padding:16px;text-align:center;margin:10px 0}
+.objetivo-estrellas{color:var(--yellow);font-size:22px;letter-spacing:3px}
+.objetivo-alcanzado strong{display:block;margin:6px 0;font-size:16px}
+.objetivo-alcanzado p{margin:6px 0;font-size:13px}
+.comentario-asistente-bloque{background:#f8fafc;border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0;font-size:13.5px;line-height:1.5}
+.modal-box-ancho{max-width:440px;text-align:left}
+.modal-box-ancho h2,.modal-box-ancho p{text-align:center}
+.simultaneidad-opcion{display:flex;gap:10px;align-items:flex-start;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin:10px 0;cursor:pointer;font-size:13px}
+.simultaneidad-opcion input{margin-top:4px}
+.simultaneidad-opcion:has(input:checked){border-color:var(--navy);background:#eff6ff}
+.ayuda-lista{text-align:left;margin:8px 0;padding-left:20px;font-weight:700}
+.ayuda-lista li{margin:2px 0}
+.libro-acciones{display:flex;gap:8px}
+.libro-acciones button{flex:1}
+.mensaje-error{background:#fff7ed;color:#9a3412;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;margin-top:4px}
+.aviso-evaluacion{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13px;font-weight:600}
+.aviso-evaluacion button{background:none;border:0;color:#1e3a8a;font-size:16px;font-weight:900;cursor:pointer;line-height:1;padding:2px 4px}
+.evaluacion-ficha{background:#fff;border-radius:14px;padding:14px;box-shadow:0 6px 20px #0f172a10;margin-bottom:10px}
+.evaluacion-ficha-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.evaluacion-condiciones{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.evaluacion-resultado{font-weight:900;font-size:15px;margin:6px 0}
+.evaluacion-mensaje{font-size:13px;color:#334155;margin:0}
+.mensaje-exito{background:#f0fdf4;color:#15803d;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;margin-top:4px}
+
+/* ===== Modo operativo (corrección estructural de flujo sin scroll) =====
+   Mientras exista una acción pendiente (EST-03 a EST-06), el documento
+   no debe necesitar scroll para llegar a la pregunta/formulario/botón
+   principal. Se logra ocultando los paneles informativos (no borrándolos:
+   siguen existiendo y se recalculan igual, solo no se muestran en este
+   modo) y limitando el Centro de Decisiones a la altura realmente
+   disponible. Si su propio contenido no entra ni así, el ÚLTIMO recurso
+   es que ese panel (no el documento) tenga scroll interno propio. */
+.modo-operativo #avisoEvaluacion,
+.modo-operativo .capital-card,
+.modo-operativo .rentabilidad-card,
+.modo-operativo #objetivosRentabilidadCard,
+.modo-operativo #riesgoSaludCard,
+.modo-operativo #logrosCard,
+.modo-operativo #comentarioAsistenteCard,
+.modo-operativo .section-title,
+.modo-operativo .strategies-grid{display:none!important}
+
+.modo-operativo #decisionCenter{
+  max-height:calc(100dvh - var(--header-height) - var(--bottom-nav-height) - var(--safe-gap)*2);
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+@supports not (height:100dvh){
+  .modo-operativo #decisionCenter{max-height:calc(100vh - var(--header-height) - var(--bottom-nav-height) - var(--safe-gap)*2)}
+}
+
+/* Encabezado mínimo que reemplaza a la tarjeta de "¿Realizó la apuesta?"
+   una vez que el formulario ya está visible (punto 4 del encargo). */
+.dc-form-titulo{font-size:13px;font-weight:900;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+
+/* Riesgo y Salud de la operación (secciones 13-14) */
+.salud-riesgo-fila{display:flex;gap:12px;margin-top:10px}
+.salud-item{flex:1;border:2px solid #e2e8f0;border-radius:14px;padding:12px 14px;background:#f8fafc}
+.salud-item span{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.salud-item strong{display:block;font-size:19px;margin-top:3px}
+.salud-item small{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.4}
+.riesgo-detalle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.riesgo-detalle-grid div{text-align:center;border-top:1px solid #e2e8f0;padding:8px 4px}
+.riesgo-detalle-grid span{display:block;color:var(--muted);font-size:11px}
+.riesgo-detalle-grid strong{display:block;font-size:14px;margin:2px 0}
+.riesgo-detalle-grid small{color:var(--muted);font-size:11px}
+#libroRiesgoSaludCard{break-inside:avoid;page-break-inside:avoid}
+
+/* Centro de Logros (sección 15) — hitos auditables, no medallas */
+.logros-lista{display:grid;gap:8px;margin-top:10px}
+.logro-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;color:var(--muted);font-size:13.5px}
+.logro-item.logrado{background:#f0fdf4;border-color:#bbf7d0;color:#166534;font-weight:700}
+.logro-check{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#e2e8f0;color:#94a3b8;font-weight:900;flex-shrink:0}
+.logro-item.logrado .logro-check{background:var(--green);color:#fff}
+#libroDiagnosticoCard{break-inside:avoid;page-break-inside:avoid}
+.tagline{font-size:13.5px;color:#334155;text-align:center;margin:8px 0 14px;line-height:1.4}
+.helper{font-size:12.5px;text-align:center;margin-top:14px;line-height:1.5}
+
+.config-seccion{margin:22px 4px 8px;font-size:13px}
+#libroDiagnosticoCard{break-inside:avoid;page-break-inside:avoid}

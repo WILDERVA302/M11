@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Prototipo funcional del Asistente Oficial M11">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="m11-premium.css">
+  <title>Asistente Oficial M11</title>
+</head>
+<body>
+  <div id="publicModule" class="screen auth-screen">
+    <main class="auth-card">
+      <div class="brand-mark">M11</div>
+      <h1>Asistente Oficial M11</h1>
+      <p class="muted">Centro de Operaciones · Versión 1.0.0</p>
+      <p class="tagline">Una herramienta para calcular, registrar, controlar y evaluar su operación M11.</p>
+      <div class="demo-banner">La aplicación no realiza apuestas. Organiza su operación y muestra el calendario automáticamente.</div>
+      <form id="loginForm">
+        <label>Correo
+          <input id="email" type="email" value="director@m11.demo" autocomplete="email" required>
+        </label>
+        <label>Contraseña
+          <input id="password" type="password" value="m11demo" autocomplete="current-password" required>
+        </label>
+        <label class="inline"><input id="remember" type="checkbox" checked> Recordar sesión</label>
+        <button class="primary full" type="submit">ENTRAR AL CENTRO DE OPERACIONES</button>
+      </form>
+      <p class="helper">El Asistente M11 no realiza apuestas ni administra dinero. Organiza la operación, calcula los montos, registra las decisiones y muestra el estado del capital, las estrategias y la rentabilidad.</p>
+    </main>
+  </div>
+
+  <div id="onboardingModule" class="screen auth-screen hidden">
+    <main class="auth-card">
+      <div id="ob-1" class="ob-paso">
+        <div class="brand-mark">M11</div>
+        <h1>Bienvenido al Asistente Oficial M11</h1>
+        <p class="tagline">Esta herramienta le ayudará a:</p>
+        <ul class="ob-lista">
+          <li>conocer la operación correspondiente;</li>
+          <li>controlar tres estrategias simultáneas;</li>
+          <li>registrar lo que realmente hizo;</li>
+          <li>medir capital, rentabilidad y riesgo;</li>
+          <li>conservar un historial verificable;</li>
+          <li>saber qué debe hacer a continuación.</li>
+        </ul>
+        <button type="button" id="obComenzarBtn" class="primary full">COMENZAR CONFIGURACIÓN</button>
+      </div>
+
+      <div id="ob-2" class="ob-paso hidden">
+        <div class="eyebrow">PASO 2 DE 6 · BASE DEL MODELO</div>
+        <h2>Base de operación</h2>
+        <label>Base<input id="obBase" type="number" min="100" step="100" value="1000"></label>
+        <p class="legal-note">Capital mínimo requerido<br><strong id="obCapitalMinimo">$6.141.000</strong></p>
+        <p class="legal-note">Este capital corresponde a las tres estrategias obligatorias: General, Pares e Impares.</p>
+        <button type="button" id="obPaso2SiguienteBtn" class="primary full">CONTINUAR</button>
+      </div>
+
+      <div id="ob-3" class="ob-paso hidden">
+        <div class="eyebrow">PASO 3 DE 6 · CAPITAL DISPONIBLE</div>
+        <h2>Capital disponible</h2>
+        <p class="legal-note">Capital mínimo requerido: <strong id="obCapitalMinimo3">$6.141.000</strong></p>
+        <label>Capital que va a registrar (puede ser mayor, como colchón adicional)<input id="obCapitalRegistrado" type="number" min="0" step="1000"></label>
+        <p id="obCapitalError" class="ob-error hidden">El capital registrado no cubre la progresión mínima de las tres estrategias del Modelo M11.</p>
+        <p class="legal-note">Un capital mayor modifica la rentabilidad sobre el capital total, pero no cambia la base ni las reglas de progresión.</p>
+        <button type="button" id="obPaso3SiguienteBtn" class="primary full">CONTINUAR</button>
+      </div>
+
+      <div id="ob-4" class="ob-paso hidden">
+        <div class="eyebrow">PASO 4 DE 6 · CASA DE APUESTAS</div>
+        <h2>Casa de apuestas</h2>
+        <p class="legal-note">Opcional. Puede editarse más adelante en Configuración.</p>
+        <label>País
+          <select id="obPais">
+            <option value="">Seleccionar…</option>
+            <option value="CO">Colombia</option>
+            <option value="MX">México</option>
+            <option value="AR">Argentina</option>
+            <option value="PE">Perú</option>
+            <option value="CL">Chile</option>
+            <option value="otro">Otro</option>
+          </select>
+        </label>
+        <label>Casa de apuestas
+          <select id="obCasa">
+            <option value="">No deseo configurarla ahora</option>
+            <option value="otra">Otra</option>
+          </select>
+        </label>
+        <button type="button" id="obPaso4SiguienteBtn" class="primary full">CONTINUAR</button>
+      </div>
+
+      <div id="ob-5" class="ob-paso hidden">
+        <div class="eyebrow">PASO 5 DE 6 · TORNEO ACTIVO</div>
+        <h2>Torneo actual</h2>
+        <p class="market" id="obTorneoNombre">Liga demostrativa</p>
+        <p class="legal-note">En operación real, este dato vendrá del torneo activo configurado. Todos los usuarios operan sobre el mismo torneo activo definido por el sistema.</p>
+        <button type="button" id="obPaso5SiguienteBtn" class="primary full">CONTINUAR</button>
+      </div>
+
+      <div id="ob-6" class="ob-paso hidden">
+        <div class="eyebrow">PASO 6 DE 6 · CONFIRMACIÓN</div>
+        <h2>Resumen</h2>
+        <div id="obResumen" class="libro-resumen-grid"></div>
+        <button type="button" id="obIniciarOperacionBtn" class="primary full">INICIAR OPERACIÓN M11</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="privateModule" class="screen app-shell hidden">
+    <header class="topbar">
+      <div><span class="logo-small">M11</span><strong> Centro de Operaciones</strong></div>
+      <div class="topbar-actions">
+        <button id="themeToggleBtn" class="theme-toggle" type="button" aria-label="Cambiar tema">☀ Claro</button>
+        <button id="logoutBtn" class="ghost">Salir</button>
+      </div>
+    </header>
+
+    <main id="mainContent" class="content">
+      <section id="homeView" class="view active">
+        <div id="avisoEvaluacion" class="aviso-evaluacion hidden"></div>
+        <div id="statusCard" class="status-card ok">
+          <span class="status-dot"></span>
+          <div><strong id="statusTitle">Todo está listo</strong><p id="statusDesc"></p></div>
+        </div>
+
+        <section class="card next-match">
+          <div class="eyebrow">PRÓXIMO PARTIDO</div>
+          <div class="teams"><span id="teamLocal">—</span><b>vs</b><span id="teamVisitante">—</span></div>
+          <div class="match-meta"><span id="matchCompetition">—</span><span id="matchDateLabel">—</span></div>
+          <div class="countdown">Faltan <strong id="countdown">—</strong></div>
+        </section>
+
+        <section id="decisionCenter" class="card decision-card">
+          <div class="eyebrow">CENTRO DE DECISIONES M11</div>
+
+          <div id="dc-listo" class="dc-panel hidden">
+            <h2>No hay una operación inmediata</h2>
+            <p>El Asistente M11 está preparando el próximo partido. Esto es lo que hará automáticamente:</p>
+            <div id="dc-espera-info"></div>
+          </div>
+
+          <div id="dc-proximo" class="dc-panel hidden">
+            <h2>Todavía no es momento de apostar</h2>
+            <div id="dc-espera-info-proximo"></div>
+          </div>
+
+          <div id="dc-apostar" class="dc-panel hidden">
+            <h2>Es momento de apostar</h2>
+            <p>Mercado recomendado</p>
+            <div class="market">Empate</div>
+            <p>Monto total recomendado</p>
+            <div class="amount" id="dc-monto-total">$0</div>
+            <div id="dc-distribucion" class="distribucion"></div>
+            <p class="legal-note">Cuota de referencia: <strong id="dc-cuota-ref">—</strong> (campo demostrativo)</p>
+            <p class="legal-note">Capital disponible: <strong id="dc-capital-disponible">—</strong></p>
+            <button id="betHouseBtn" class="cta">IR A LA CASA DE APUESTAS</button>
+            <p class="legal-note">La aplicación no realiza apuestas. Usted decide y actúa fuera del Asistente M11. No administra dinero ni garantiza resultados.</p>
+          </div>
+
+          <div id="dc-confirmacion" class="dc-panel hidden">
+            <div id="dc-confirmacion-pregunta">
+              <h2>¿Realizó la apuesta?</h2>
+              <p id="dc-confirmacion-aviso" class="legal-note"></p>
+              <div class="choice-row"><button type="button" id="yesBtn" class="choice">Sí</button><button type="button" id="noBtn" class="choice secondary">No</button></div>
+            </div>
+            <p id="dc-form-titulo" class="dc-form-titulo hidden">Registro de la apuesta</p>
+            <form id="betForm" class="bet-form hidden">
+              <p class="legal-note">Estrategias participantes: <strong id="bf-estrategias">—</strong></p>
+              <p class="legal-note">Monto recomendado: <strong id="bf-monto-recomendado">—</strong></p>
+              <label>Monto realmente apostado<input id="bfMontoApostado" type="number" min="0" required></label>
+              <label>Cuota obtenida<input id="bfCuota" type="number" min="1" step="0.01" required></label>
+              <label>Casa de apuestas (opcional)<input id="casaApuestasInput" type="text" placeholder="Ej: Wplay"></label>
+              <div class="choice-row">
+                <button type="submit" class="primary">GUARDAR APUESTA</button>
+                <button type="button" id="cancelBetBtn" class="secondary">CANCELAR</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="dc-espera" class="dc-panel hidden">
+            <h2>Esperando resultado</h2>
+            <div id="dc-resumen-decision" class="legal-note"></div>
+            <p class="demo-banner">Cierre manual temporal hasta disponer de resultados automáticos. Esta sección sigue siendo operativa en modo de prueba.</p>
+            <button id="registerResultBtn" type="button" class="primary full">REGISTRAR RESULTADO</button>
+          </div>
+
+          <div id="dc-cierre" class="dc-panel hidden">
+            <h2>Resultado y cierre</h2>
+            <div id="dc-resultado-selector">
+              <p>¿Cómo terminó el partido?</p>
+              <div class="choice-row-4">
+                <button type="button" class="choice resultado-btn" data-resultado="empate">Empate</button>
+                <button type="button" class="choice secondary resultado-btn" data-resultado="no_empate">No empate</button>
+                <button type="button" class="choice secondary resultado-btn" data-resultado="cancelado">Cancelado</button>
+                <button type="button" class="choice secondary resultado-btn" data-resultado="suspendido">Suspendido</button>
+              </div>
+            </div>
+            <div id="dc-resultado-resumen" class="hidden"></div>
+            <p id="dc-cierre-aviso-cp" class="legal-note hidden">Con el Centro de Pruebas M11 activo, use "⚽ Siguiente partido" en el panel flotante para continuar.</p>
+            <button id="continueBtn" type="button" class="primary full hidden">Continuar</button>
+          </div>
+        </section>
+
+        <section class="card capital-card">
+          <div class="eyebrow">RESUMEN DEL CAPITAL</div>
+          <div class="capital-grid">
+            <div><span>Inicial</span><strong id="capInicial">—</strong></div>
+            <div><span>Disponible</span><strong id="capDisponible">—</strong></div>
+            <div><span>Capital en juego</span><strong id="capComprometido">—</strong></div>
+          </div>
+        </section>
+
+        <section class="card rentabilidad-card">
+          <div class="eyebrow">INFORME DE RENTABILIDAD</div>
+          <div class="rentabilidad-grid">
+            <div><span>Capital inicial</span><strong id="rentCapitalInicial">—</strong></div>
+            <div><span>Capital actual</span><strong id="rentCapitalActual">—</strong></div>
+            <div><span>Ganancia/Pérdida acumulada</span><strong id="rentGanancia">—</strong></div>
+            <div><span>Total apostado</span><strong id="rentTotalApostado">—</strong></div>
+            <div><span>Total retornado</span><strong id="rentTotalRetornado">—</strong></div>
+            <div><span>Partidos jugados</span><strong id="rentPartidosJugados">—</strong></div>
+            <div><span>Empates</span><strong id="rentEmpates">—</strong></div>
+            <div><span>No empates</span><strong id="rentNoEmpates">—</strong></div>
+            <div><span>Promedio por operación cerrada</span><strong id="rentPromedioOperacion">—</strong></div>
+            <div><span>Estrategias activas</span><strong id="rentActivas">—</strong></div>
+            <div><span>Estrategias finalizadas</span><strong id="rentFinalizadas">—</strong></div>
+          </div>
+          <div class="rentabilidad-porcentajes">
+            <div class="rent-pct-item">
+              <span>Rentabilidad sobre capital inicial</span>
+              <strong id="rentPctCapital">—</strong>
+              <small>Sobre capital inicial: rendimiento del capital total.</small>
+            </div>
+            <div class="rent-pct-item">
+              <span>Rentabilidad sobre lo apostado</span>
+              <strong id="rentPctApostado">—</strong>
+              <small>Sobre lo apostado: ganancia neta frente al dinero expuesto.</small>
+            </div>
+            <div class="rent-pct-item">
+              <span>Retorno bruto sobre lo apostado</span>
+              <strong id="rentPctBruto">—</strong>
+              <small>Retorno bruto: dinero recuperado más ganancia frente a lo apostado. No es ganancia neta.</small>
+            </div>
+          </div>
+          <p class="legal-note">El Asistente informa. La decisión de continuar o detenerse siempre pertenece al operador.</p>
+        </section>
+
+        <section class="card" id="objetivosRentabilidadCard"></section>
+
+        <section class="card" id="riesgoSaludCard"></section>
+
+        <section class="card" id="logrosCard"></section>
+
+        <section class="card" id="comentarioAsistenteCard"></section>
+
+        <section class="section-title"><h3>Cómo van mis estrategias</h3></section>
+        <section class="strategies-grid">
+          <article id="est-general-card" class="strategy-card general-card">
+            <div class="strategy-head"><strong>GENERAL</strong><span id="est-general-saldo">—</span></div>
+            <div class="progress"><i id="est-general-barra" style="width:0%"></i></div>
+            <p id="est-general-texto">—</p>
+          </article>
+          <article id="est-pares-card" class="strategy-card pares-card">
+            <div class="strategy-head"><strong>PARES</strong><span id="est-pares-saldo">—</span></div>
+            <div class="progress"><i id="est-pares-barra" style="width:0%"></i></div>
+            <p id="est-pares-texto">—</p>
+          </article>
+          <article id="est-impares-card" class="strategy-card impares-card">
+            <div class="strategy-head"><strong>IMPARES</strong><span id="est-impares-saldo">—</span></div>
+            <div class="progress"><i id="est-impares-barra" style="width:0%"></i></div>
+            <p id="est-impares-texto">—</p>
+          </article>
+        </section>
+      </section>
+
+      <section id="matchesView" class="view">
+        <section class="card">
+          <h2>Calendario de partidos</h2>
+          <p class="demo-banner">Calendario automático: los próximos partidos se cargan desde una API deportiva gratuita.</p>
+          <div id="calendarioList"></div>
+        </section>
+      </section>
+
+      <section id="libroView" class="view">
+        <section class="card libro-header">
+          <div class="eyebrow">📘 LIBRO DE OPERACIONES M11</div>
+          <p class="libro-subtitulo">Registro cronológico, financiero y auditable de la operación.</p>
+          <p class="legal-note" id="libroFechaCorte">—</p>
+          <p class="legal-note">Asistente Oficial M11 · Versión 1.0.0</p>
+        </section>
+
+        <section class="card" id="libroResumenCard"></section>
+
+        <section class="card" id="libroRentabilidadCard"></section>
+
+        <section class="card" id="libroObjetivosCard"></section>
+
+        <section class="card" id="libroRiesgoSaludCard"></section>
+
+        <section class="card" id="libroDiagnosticoCard"></section>
+
+        <section class="card" id="evaluacionCard">
+          <div class="eyebrow">EVALUACIÓN DE RECORRIDO M11</div>
+          <p class="legal-note">Analiza las condiciones observadas cada 20 partidos. No evalúa al operador.</p>
+          <div id="evaluacionContenido"></div>
+        </section>
+
+        <section class="card" id="libroDiagnosticoCard"></section>
+
+        <section class="card libro-controles">
+          <div class="libro-vista-toggle">
+            <button type="button" id="libroVistaResumidaBtn" class="activo">Vista resumida</button>
+            <button type="button" id="libroVistaDetalladaBtn">Vista detallada</button>
+          </div>
+          <button type="button" id="libroOrdenBtn" class="ghost-small">Orden: Partido 1 → último ↓</button>
+          <div class="libro-filtros">
+            <select id="libroFiltroEstrategia">
+              <option value="todos">Todas las estrategias</option>
+              <option value="general">General</option>
+              <option value="pares">Pares</option>
+              <option value="impares">Impares</option>
+            </select>
+            <select id="libroFiltroResultado">
+              <option value="todos">Todos los resultados</option>
+              <option value="empate">Empate</option>
+              <option value="no_empate">No empate</option>
+              <option value="no_apostada">No apostada</option>
+              <option value="cancelado">Cancelado o suspendido</option>
+            </select>
+            <label class="inline libro-check"><input type="checkbox" id="libroFiltroFinalizadas"> Solo con secuencias finalizadas</label>
+            <input id="libroBusquedaEquipo" type="text" placeholder="Buscar equipo...">
+            <input id="libroFiltroDesde" type="number" min="1" placeholder="Partido desde">
+            <input id="libroFiltroHasta" type="number" min="1" placeholder="Partido hasta">
+            <input id="libroFiltroFechaDesde" type="date">
+            <input id="libroFiltroFechaHasta" type="date">
+            <button type="button" id="libroLimpiarFiltrosBtn" class="ghost-small">Limpiar filtros</button>
+          </div>
+          <div class="libro-acciones">
+            <button type="button" id="libroImprimirBtn" class="secondary">🖨 Imprimir</button>
+          </div>
+        </section>
+
+        <section id="libroContenido"></section>
+      </section>
+
+      <section id="settingsView" class="view">
+        <div class="eyebrow config-seccion">OPERACIÓN REAL</div>
+        <section class="card">
+          <h2>Configuración</h2>
+          <label>Nombre de la casa de apuestas<input id="betHouseNombre" type="text" placeholder="Ej: Wplay"></label>
+          <label>URL de acceso<input id="betHouseUrl" type="url" placeholder="https://..."></label>
+          <label>Habilitar apuestas (minutos antes del partido)<input id="umbralApostarInput" type="number" min="0"></label>
+          <label>Mostrar el próximo partido con (minutos) de anticipación<input id="umbralProximoInput" type="number" min="1"></label>
+          <label class="inline"><input id="alertasVisualesCheckbox" type="checkbox" checked> Mostrar alertas visuales</label>
+          <button type="button" id="saveConfigBtn" class="primary">Guardar cambios</button>
+          <p id="configSavedMsg" class="legal-note hidden">Configuración guardada</p>
+          <p class="legal-note">Esta configuración se guarda únicamente en este dispositivo.</p>
+        </section>
+        <div class="eyebrow config-seccion">DEMOSTRACIÓN — nunca afecta una operación real</div>
+        <section class="card">
+          <h2>Datos de demostración</h2>
+          <p class="legal-note">Estos controles solo tocan datos de esta demostración. Nunca borran ni modifican una operación real por accidente: cada acción pide confirmación aparte.</p>
+          <button id="clearHistory" type="button" class="danger">Borrar historial de demostración</button>
+        </section>
+        <section class="card">
+          <h2>Modo de demostración</h2>
+          <label>Estado a mostrar
+            <select id="demoModeSelect">
+              <option value="automatico">Automático por horario</option>
+              <option value="EST-01">EST-01 · Todo está listo</option>
+              <option value="EST-02">EST-02 · Próximo partido</option>
+              <option value="EST-03">EST-03 · Es momento de apostar</option>
+              <option value="EST-04">EST-04 · Confirmación</option>
+              <option value="EST-05">EST-05 · Esperando resultado</option>
+              <option value="EST-06">EST-06 · Resultado y cierre</option>
+            </select>
+          </label>
+          <p class="legal-note">Uso avanzado: salta manualmente a cualquier estado para revisar la aplicación sin esperar. "Automático por horario" es el modo normal.</p>
+          <button id="resetDemoBtn" type="button" class="danger">Reiniciar demostración</button>
+          <p class="legal-note">Reservado para pruebas: reinicia estrategias, capital y calendario al punto de partida de la demo (no borra el historial). No hace falta en el uso normal — al pulsar "Continuar" el ciclo pasa solo al siguiente partido.</p>
+        </section>
+        <section class="card">
+          <h2>Centro de Pruebas M11</h2>
+          <label class="inline"><input id="centroPruebasCheckbox" type="checkbox"> Activar Centro de Pruebas M11</label>
+          <p class="legal-note">Muestra un panel flotante para recorrer decenas de ciclos en minutos, sin depender del reloj. Al apagarlo, el panel desaparece por completo y la aplicación vuelve a trabajar con tiempos reales.</p>
+          <button type="button" id="mostrarCentroPruebasBtn" class="secondary">Mostrar panel</button>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button data-view="homeView" class="nav-btn active">⌂<span>Inicio</span></button>
+      <button data-view="matchesView" class="nav-btn">⚽<span>Partidos</span></button>
+      <button data-view="libroView" class="nav-btn">📘<span>Plantillas M11</span></button>
+      <button data-view="settingsView" class="nav-btn">⚙<span>Configuración</span></button>
+    </nav>
+
+    <section id="centroPruebasPanel" class="centro-pruebas hidden">
+      <div class="cp-header" id="cpDragHandle">
+        <span class="cp-titulo">🧪 CENTRO DE PRUEBAS M11</span>
+        <div class="cp-header-btns">
+          <button type="button" id="cpMinimizarBtn" title="Minimizar">—</button>
+          <button type="button" id="cpCerrarBtn" title="Cerrar">✕</button>
+        </div>
+      </div>
+      <div class="cp-info">
+        <div><span>Estado</span><strong id="cpEstado">—</strong></div>
+        <div><span>Cronológico</span><strong id="cpCronologico">—</strong></div>
+        <div><span>Participan</span><strong id="cpParticipan">—</strong></div>
+        <div><span>Operación pendiente</span><strong id="cpOperacionPendiente">—</strong></div>
+        <div><span>Bloqueadas</span><strong id="cpBloqueadas">—</strong></div>
+      </div>
+      <div class="cp-botones">
+        <button type="button" id="cpSiguienteEstadoBtn">⏩ Siguiente estado</button>
+        <button type="button" id="cpSiguientePartidoBtn">⚽ Siguiente partido</button>
+        <button type="button" id="cpEmpateBtn">✅ Empate</button>
+        <button type="button" id="cpNoEmpateBtn">❌ No empate</button>
+        <button type="button" id="cpCanceladoBtn">🚫 Cancelado</button>
+        <button type="button" id="cpReiniciarTorneoBtn" class="danger">🔄 Reiniciar torneo demo</button>
+      </div>
+    </section>
+
+    <button type="button" id="centroPruebasMinimizadoBar" class="cp-minimizado hidden">🧪 Centro de Pruebas M11 ▲</button>
+    <button type="button" id="centroPruebasReabrirBtn" class="cp-reabrir hidden" title="Mostrar Centro de Pruebas M11">🧪</button>
+
+    <div id="modalSecuenciaFinalizada" class="modal-overlay hidden">
+      <div class="modal-box">
+        <h2>Secuencia finalizada</h2>
+        <p id="modalSecuenciaTexto">La estrategia <strong id="modalSecuenciaNombre">—</strong> perdió la apuesta del Nivel 11. La secuencia ha finalizado.</p>
+        <p>Seleccione una opción.</p>
+        <button type="button" id="modalFinalizarBtn" class="secondary full">Finalizar esta secuencia<br><small>La estrategia permanecerá cerrada.</small></button>
+        <button type="button" id="modalNuevaSecuenciaBtn" class="primary full">Iniciar una nueva secuencia<br><small>El Asistente usa primero el capital operativo disponible dentro de la operación M11; solo si no alcanza, indicará cuánto dinero adicional haría falta.</small></button>
+      </div>
+    </div>
+
+    <div id="modalSimultaneidad" class="modal-overlay hidden">
+      <div class="modal-box modal-box-ancho">
+        <h2>Partidos simultáneos</h2>
+        <p>Se detectaron partidos simultáneos. Según las reglas del Modelo M11, solo uno de estos partidos puede participar en la secuencia.</p>
+        <p><strong>¿En cuál de ellos vas a realizar la apuesta?</strong></p>
+        <div id="simultaneidadOpciones"></div>
+        <button type="button" id="simultaneidadContinuarBtn" class="primary full" disabled>Continuar con el partido seleccionado</button>
+      </div>
+    </div>
+
+    <div id="modalAyudaCentroPruebas" class="modal-overlay hidden">
+      <div class="modal-box modal-box-ancho">
+        <h2>🧪 Centro de Pruebas M11</h2>
+        <p>Está utilizando el Asistente en modo demostración.</p>
+        <p>Los botones:</p>
+        <ul class="ayuda-lista">
+          <li>Siguiente estado</li>
+          <li>Siguiente partido</li>
+          <li>Empate</li>
+          <li>No empate</li>
+          <li>Cancelado</li>
+        </ul>
+        <p>sirven únicamente para acelerar simulaciones y pruebas.</p>
+        <p>En funcionamiento normal estos controles no aparecen y el Asistente continúa automáticamente según el calendario del torneo.</p>
+        <label class="inline"><input type="checkbox" id="ayudaCentroPruebasNoMostrar"> No volver a mostrar este mensaje.</label>
+        <button type="button" id="ayudaCentroPruebasCerrarBtn" class="primary full">Entendido</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/m11-engine.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/audit.js"></script>
+  <script src="js/libro.js"></script>
+  <script src="js/libro-ui.js"></script>
+  <script src="js/evaluacion.js"></script>
+  <script src="js/evaluacion-ui.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/onboarding.js"></script>
+  <script src="js/events.js"></script>
+  <script src="m11-premium.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
